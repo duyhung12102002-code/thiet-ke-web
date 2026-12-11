@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - Fishing Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <p>Fishing Store - Đam mê câu cá, chinh phục mọi hành trình</p>
+    </div>
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">FISHING STORE</a>
+        </div>
+
+        <nav class="nav">
+            <a href="index.html">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="checkout-container">
+
+        <h1>THÔNG TIN ĐẶT HÀNG</h1>
+
+        <div id="checkout-message"></div>
+
+        <div class="checkout-layout">
+
+            <section class="checkout-form-box">
+                <h2>Thông tin người nhận</h2>
+
+                <form id="checkout-form">
+
+                    <label for="customer-name">Họ và tên</label>
+                    <input
+                        type="text"
+                        id="customer-name"
+                        required
+                        placeholder="Nhập họ và tên">
+
+                    <label for="customer-phone">Số điện thoại</label>
+                    <input
+                        type="tel"
+                        id="customer-phone"
+                        required
+                        pattern="[0-9]{10,11}"
+                        placeholder="Nhập số điện thoại">
+
+                    <label for="customer-address">Địa chỉ nhận hàng</label>
+                    <textarea
+                        id="customer-address"
+                        required
+                        rows="3"
+                        placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố"></textarea>
+
+                    <label for="customer-note">Ghi chú đơn hàng</label>
+                    <textarea
+                        id="customer-note"
+                        rows="3"
+                        placeholder="Ghi chú thêm nếu có"></textarea>
+
+                    <h2>Phương thức thanh toán</h2>
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Thanh toán khi nhận hàng (COD)"
+                            checked>
+                        Thanh toán khi nhận hàng (COD)
+                    </label>
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Chuyển khoản ngân hàng">
+                        Chuyển khoản ngân hàng
+                    </label>
+
+                    <button type="submit" class="place-order-button">
+                        XÁC NHẬN ĐẶT HÀNG
+                    </button>
+
+                </form>
+            </section>
+
+            <section class="checkout-summary-box">
+                <h2>Đơn hàng của bạn</h2>
+                <div id="checkout-items"></div>
+                <div id="checkout-total"></div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Fishing Store. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

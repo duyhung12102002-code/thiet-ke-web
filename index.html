@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fishing Store | Thế giới đồ câu</title>
+
+    <!-- Kết nối CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font chữ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- THANH THÔNG BÁO -->
+    <div class="topbar">
+        MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG TỪ 500.000Đ
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <span>🎣</span> FISHING STORE
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" class="active">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="#categories">Danh mục</a>
+            <a href="#about">Giới thiệu</a>
+            <a href="#contact">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="cart.html" class="cart-link">
+                🛒 Giỏ hàng
+                <span id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="subtitle">WELCOME TO FISHING STORE</p>
+
+            <h1>
+                CHINH PHỤC<br>
+                MỌI CHUYẾN CÂU
+            </h1>
+
+            <p class="hero-description">
+                Khám phá thế giới dụng cụ câu cá chất lượng.
+                Trang bị tốt hơn, trải nghiệm những chuyến câu tuyệt vời hơn.
+            </p>
+
+            <a href="products.html" class="btn-primary">
+                KHÁM PHÁ SẢN PHẨM →
+            </a>
+        </div>
+    </section>
+
+    <!-- DANH MỤC -->
+    <section class="section" id="categories">
+
+        <div class="section-heading">
+            <p class="section-subtitle">EXPLORE OUR STORE</p>
+            <h2>DANH MỤC SẢN PHẨM</h2>
+            <p>Lựa chọn dụng cụ phù hợp cho chuyến câu của bạn.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <a href="products.html?category=can-cau" class="category-card">
+                <div class="category-icon">🎣</div>
+                <h3>Cần câu</h3>
+                <p>Khám phá các loại cần câu</p>
+            </a>
+
+            <a href="products.html?category=may-cau" class="category-card">
+                <div class="category-icon">⚙️</div>
+                <h3>Máy câu</h3>
+                <p>Máy câu chất lượng cao</p>
+            </a>
+
+            <a href="products.html?category=moi-cau" class="category-card">
+                <div class="category-icon">🐟</div>
+                <h3>Mồi câu</h3>
+                <p>Đa dạng các loại mồi</p>
+            </a>
+
+            <a href="products.html?category=phu-kien" class="category-card">
+                <div class="category-icon">🧰</div>
+                <h3>Phụ kiện</h3>
+                <p>Đầy đủ đồ nghề câu cá</p>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- SẢN PHẨM NỔI BẬT -->
+    <section class="section products-section">
+
+        <div class="section-heading">
+            <p class="section-subtitle">OUR COLLECTION</p>
+            <h2>SẢN PHẨM NỔI BẬT</h2>
+            <p>Những sản phẩm được khách hàng quan tâm.</p>
+        </div>
+
+        <div class="product-grid" id="featured-products">
+            <!-- JavaScript sẽ hiển thị sản phẩm tại đây -->
+        </div>
+
+        <div class="view-all">
+            <a href="products.html" class="btn-outline">
+                XEM TẤT CẢ SẢN PHẨM
+            </a>
+        </div>
+
+    </section>
+
+    <!-- BANNER PHỤ -->
+    <section class="promo">
+        <div>
+            <p class="section-subtitle">FISHING EXPERIENCE</p>
+            <h2>ĐAM MÊ CÂU CÁ<br>LỰA CHỌN CHẤT LƯỢNG</h2>
+            <p>Đồng hành cùng bạn trên mọi hành trình chinh phục.</p>
+            <a href="products.html" class="btn-primary">MUA SẮM NGAY</a>
+        </div>
+    </section>
+
+    <!-- LÝ DO CHỌN CHÚNG TÔI -->
+    <section class="section" id="about">
+        <div class="section-heading">
+            <p class="section-subtitle">WHY CHOOSE US</p>
+            <h2>VÌ SAO CHỌN FISHING STORE?</h2>
+        </div>
+
+        <div class="benefit-grid">
+            <div class="benefit-card">
+                <span>🏆</span>
+                <h3>Sản phẩm chất lượng</h3>
+                <p>Dụng cụ câu cá được lựa chọn kỹ lưỡng.</p>
+            </div>
+
+            <div class="benefit-card">
+                <span>🚚</span>
+                <h3>Giao hàng tận nơi</h3>
+                <p>Hỗ trợ giao hàng đến khách hàng.</p>
+            </div>
+
+            <div class="benefit-card">
+                <span>💬</span>
+                <h3>Hỗ trợ khách hàng</h3>
+                <p>Tư vấn lựa chọn sản phẩm phù hợp.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div>
+                <h2>🎣 FISHING STORE</h2>
+                <p>Đồng hành cùng đam mê câu cá.</p>
+            </div>
+
+            <div>
+                <h3>Liên hệ</h3>
+                <p>Điện thoại: 079 375 6974</p>
+                <p>Email: fishingstore@gmail.com</p>
+                <p>Địa chỉ: Việt Nam</p>
+            </div>
+
+            <div>
+                <h3>Hỗ trợ</h3>
+                <p>Chính sách giao hàng</p>
+                <p>Chính sách đổi trả</p>
+                <p>Hướng dẫn mua hàng</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2026 Fishing Store. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Kết nối JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

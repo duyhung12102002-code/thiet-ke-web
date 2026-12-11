@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sản phẩm | Fishing Store</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="topbar">
+        FISHING STORE - THẾ GIỚI ĐỒ CÂU
+    </div>
+
+    <header class="header">
+
+        <div class="logo">
+            🎣 FISHING STORE
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Trang chủ</a>
+            <a href="products.html" class="active">Sản phẩm</a>
+            <a href="index.html#categories">Danh mục</a>
+            <a href="index.html#about">Giới thiệu</a>
+            <a href="index.html#contact">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="cart.html" class="cart-link">
+                🛒 Giỏ hàng
+                <span id="cart-count">0</span>
+            </a>
+        </div>
+
+    </header>
+
+    <!-- TIÊU ĐỀ -->
+    <section class="shop-banner">
+
+        <p>FISHING STORE COLLECTION</p>
+
+        <h1>TẤT CẢ SẢN PHẨM</h1>
+
+        <span>Khám phá dụng cụ câu cá chất lượng dành cho bạn.</span>
+
+    </section>
+
+    <!-- DANH SÁCH SẢN PHẨM -->
+    <main class="shop-container">
+
+        <div class="shop-heading">
+
+            <div>
+                <h2>Sản phẩm của chúng tôi</h2>
+                <p id="product-total">Đang tải sản phẩm...</p>
+            </div>
+
+            <div class="sort-box">
+                <label for="sort-price">Sắp xếp:</label>
+
+                <select id="sort-price">
+                    <option value="default">Mặc định</option>
+                    <option value="low">Giá thấp đến cao</option>
+                    <option value="high">Giá cao đến thấp</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="shop-layout">
+
+            <!-- BỘ LỌC -->
+            <aside class="filter-sidebar">
+
+                <h3>Danh mục</h3>
+
+                <label>
+                    <input type="radio" name="category" value="all" checked>
+                    Tất cả sản phẩm
+                </label>
+
+                <label>
+                    <input type="radio" name="category" value="can-cau">
+                    Cần câu
+                </label>
+
+                <label>
+                    <input type="radio" name="category" value="may-cau">
+                    Máy câu
+                </label>
+
+                <label>
+                    <input type="radio" name="category" value="moi-cau">
+                    Mồi câu
+                </label>
+
+                <label>
+                    <input type="radio" name="category" value="phu-kien">
+                    Phụ kiện
+                </label>
+
+            </aside>
+
+            <!-- KHU VỰC SẢN PHẨM -->
+            <section class="shop-products">
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Tìm kiếm cần câu, máy câu, mồi câu..."
+                    >
+
+                    <button id="search-btn">TÌM KIẾM</button>
+
+                </div>
+
+                <div class="product-grid" id="product-list">
+
+                    <!-- JavaScript hiển thị sản phẩm -->
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+
+            <div>
+                <h2>🎣 FISHING STORE</h2>
+                <p>Đồng hành cùng đam mê câu cá.</p>
+            </div>
+
+            <div>
+                <h3>Liên hệ</h3>
+                <p>Điện thoại: 0123 456 789</p>
+                <p>Email: fishingstore@gmail.com</p>
+            </div>
+
+            <div>
+                <h3>Hỗ trợ</h3>
+                <p>Chính sách giao hàng</p>
+                <p>Chính sách đổi trả</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Fishing Store
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
