@@ -16,19 +16,34 @@
 
     <header class="header">
         <div class="logo">
-            <a href="index.html">FISHING STORE</a>
+            <a href="index.html" aria-label="Fishing Store - Trang chủ">
+                <img src="images/logo.png" alt="Fishing Store Logo">
+            </a>
         </div>
 
-        <nav class="nav">
+        <nav class="menu">
             <a href="index.html">Trang chủ</a>
+            <a href="categories.html">Danh mục</a>
             <a href="products.html">Sản phẩm</a>
-            <a href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a>
+            <a href="about.html">Giới thiệu</a>
+            <a href="contact.html">Liên hệ</a>
         </nav>
+        <div class="header-actions">
+            <div id="account-area" class="account-area">
+                <a href="login.html" class="login-link">👤 Đăng nhập</a>
+            </div>
+            <a href="cart.html" class="cart-link">
+                🛒 Giỏ hàng <span id="cart-count">0</span>
+            </a>
+        </div>
     </header>
 
     <main class="checkout-container">
 
         <h1>THÔNG TIN ĐẶT HÀNG</h1>
+        <p class="checkout-demo-note" role="note">
+            Đây là bản demo giao diện. Thông tin chỉ được lưu trong trình duyệt này; đơn hàng chưa được gửi đến cửa hàng và thanh toán chưa được xử lý. Không nhập thông tin cá nhân thật.
+        </p>
 
         <div id="checkout-message"></div>
 
@@ -108,6 +123,7 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script src="js/account.js"></script>
 
 </body>
 </html>

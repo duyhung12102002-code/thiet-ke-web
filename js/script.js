@@ -1,8 +1,4 @@
 
-// ============================
-// 1. DANH SÃCH Sáº¢N PHáº¨M
-// ============================
-
 const products = [
     {
         id: 1,
@@ -10,41 +6,42 @@ const products = [
         price: 450000,
         category: "can-cau",
         icon: "🎣"
+
     },
     {
         id: 2,
-        name: "Máy câu Shimano Pro",
+            name: "Máy câu Shimano Pro",
         price: 850000,
         category: "may-cau",
         icon: "⚙️"
     },
     {
         id: 3,
-        name: "Mồi câu giả cao cấp",
+            name: "Mồi câu giả cao cấp",
         price: 120000,
         category: "moi-cau",
         icon: "🐟"
     },
     {
         id: 4,
-        name: "Bộ phụ kiện câu cá",
+            name: "Bộ phụ kiện câu cá",
         price: 250000,
         category: "phu-kien",
         icon: "🧰"
     }
 ];
 
-// ============================
-// 2. Äá»ŠNH Dáº NG GIÃ TIá»€N
-// ============================
+const productCategoryNames = {
+    "can-cau": "Cần câu",
+    "may-cau": "Máy câu",
+    "moi-cau": "Mồi câu",
+    "phu-kien": "Phụ kiện"
+};
 
 function formatPrice(price) {
-    return price.toLocaleString("vi-VN") + "VND";
+    return price.toLocaleString("vi-VN") + " ₫";
 }
 
-// ============================
-// 3. HIá»‚N THá»Š Sáº¢N PHáº¨M
-// ============================
 
 const productContainer =
     document.getElementById("featured-products");
@@ -55,7 +52,7 @@ if (productContainer) {
         <div class="product-card">
 
             <div class="product-image">
-                <span class="product-emoji">${product.icon}</span>
+                <img src="images/${product.category}.jpg" alt="${product.name}">
             </div>
 
             <div class="product-info">
@@ -77,9 +74,6 @@ if (productContainer) {
 
 }
 
-// ============================
-// 4. GIá»Ž HÃ€NG
-// ============================
 
 let cart = JSON.parse(
     localStorage.getItem("fishingCart")) || [];
@@ -94,7 +88,7 @@ cart = cart.map(item => {
 function saveCart() {
     localStorage.setItem("fishingCart",JSON.stringify(cart));
 }
-// 5. THÃŠM Sáº¢N PHáº¨M VÃ€O GIá»Ž
+
 function addToCart(id) {
 
     const product = products.find(
@@ -118,8 +112,6 @@ function addToCart(id) {
 
     alert("Đã thêm sản phẩm vào giỏ hàng !");
 }
-// 6. Cáº¬P NHáº¬T Sá» LÆ¯á»¢NG GIá»Ž HÃ€NG
-
 
 function updateCartCount() {
 
@@ -135,10 +127,6 @@ function updateCartCount() {
     }
 }
 updateCartCount();
-
-/* ==================================
-   TRANG SẢN PHẨM
-================================== */
 
 const productList = document.getElementById("product-list");
 
@@ -201,9 +189,7 @@ if (productList) {
                 <div class="product-card">
 
                     <div class="product-image">
-                        <span class="product-emoji">
-                            ${product.icon}
-                        </span>
+                        <img src="images/${product.category}.jpg" alt="${product.name}">
                     </div>
 
                     <div class="product-info">
@@ -333,7 +319,7 @@ if (detailContainer) {
             <div class="detail-content">
 
                 <div class="detail-image">
-                    <span class="detail-emoji">${product.icon}</span>
+                    <img src="images/${product.category}.jpg" alt="${product.name}">
                 </div>
 
                 <div class="detail-info">
@@ -345,7 +331,7 @@ if (detailContainer) {
                     </p>
 
                     <p>
-                        Danh mục: ${product.category}
+                        Danh mục: ${productCategoryNames[product.category]}
                     </p>
 
                     <div class="detail-price">
@@ -544,6 +530,8 @@ const checkoutForm = document.getElementById("checkout-form");
 const checkoutItems = document.getElementById("checkout-items");
 const checkoutTotal = document.getElementById("checkout-total");
 const checkoutMessage = document.getElementById("checkout-message");
+const checkoutFormBox = document.querySelector(".checkout-form-box");
+const checkoutLayout = document.querySelector(".checkout-layout");
 
 function displayCheckout() {
 
@@ -561,8 +549,12 @@ function displayCheckout() {
 
         checkoutTotal.innerHTML = "";
 
-        if (checkoutForm) {
-            checkoutForm.style.display = "none";
+        if (checkoutFormBox) {
+            checkoutFormBox.hidden = true;
+        }
+
+        if (checkoutLayout) {
+            checkoutLayout.classList.add("checkout-layout-empty");
         }
 
         return;
@@ -701,17 +693,15 @@ if (checkoutForm) {
 
         checkoutMessage.innerHTML = `
             <div class="order-success">
-                <h2>ĐẶT HÀNG THÀNH CÔNG!</h2>
+                <h2>HOÀN TẤT DEMO ĐẶT HÀNG</h2>
 
-                <p>Cảm ơn ${order.customerName} đã mua hàng tại Fishing Store.</p>
+                <p>Đây chỉ là thao tác mô phỏng trên trình duyệt, chưa gửi đơn hàng đến Fishing Store.</p>
 
-                <p>Mã đơn hàng: <strong>${order.orderId}</strong></p>
+                <p>Mã tham khảo cục bộ: <strong>${order.orderId}</strong></p>
 
                 <p>Tổng tiền: <strong>${formatPrice(order.total)}</strong></p>
 
-                <p>Phương thức thanh toán: ${order.paymentMethod}</p>
-
-                <p>Chúng tôi đã ghi nhận thông tin đơn hàng của bạn.</p>
+                <p>Chưa có thanh toán nào được xử lý. Dữ liệu demo chỉ được lưu trong trình duyệt này.</p>
 
                 <a href="index.html">QUAY VỀ TRANG CHỦ</a>
             </div>
