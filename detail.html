@@ -15,14 +15,26 @@
 
     <header class="header">
         <div class="logo">
-            <a href="index.html">FISHING STORE</a>
+            <a href="index.html" aria-label="Fishing Store - Trang chủ">
+                <img src="images/logo.png" alt="Fishing Store Logo">
+            </a>
         </div>
 
-        <nav class="nav">
+        <nav class="menu">
             <a href="index.html">Trang chủ</a>
-            <a href="products.html">Sản phẩm</a>
-            <a href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a>
+            <a href="categories.html">Danh mục</a>
+            <a href="products.html" class="active">Sản phẩm</a>
+            <a href="about.html">Giới thiệu</a>
+            <a href="contact.html">Liên hệ</a>
         </nav>
+        <div class="header-actions">
+            <div id="account-area" class="account-area">
+                <a href="login.html" class="login-link">👤 Đăng nhập</a>
+            </div>
+            <a href="cart.html" class="cart-link">
+                🛒 Giỏ hàng <span id="cart-count">0</span>
+            </a>
+        </div>
     </header>
 
     <main class="detail-container">
@@ -36,5 +48,7 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script src="js/account.js"></script>
+    <script src="js/faq-chatbot.js"></script>
 </body>
 </html>
