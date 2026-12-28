@@ -1,3 +1,35 @@
+if (!document.getElementById("faq-chatbot")) {
+    const widget = document.createElement("section");
+    widget.className = "faq-chat";
+    widget.id = "faq-chatbot";
+    widget.setAttribute("aria-label", "Trợ lý hỏi đáp Fishing Store");
+    widget.innerHTML = `
+        <div class="faq-chat-panel" id="faq-chat-panel" aria-labelledby="faq-chat-title" hidden>
+            <div class="faq-chat-header">
+                <h2 id="faq-chat-title">Hỏi đáp nhanh</h2>
+                <button class="faq-chat-close" id="faq-chat-close" type="button" aria-label="Đóng hộp hỏi đáp">×</button>
+            </div>
+            <p class="faq-chat-intro">Mình có thể giúp bạn tìm thông tin có sẵn trên website. Câu hỏi được xử lý tại trình duyệt, không gửi đi đâu.</p>
+            <div class="faq-chat-choices" aria-label="Câu hỏi thường gặp">
+                <button type="button" data-question="Shop có những nhóm sản phẩm nào?">Nhóm sản phẩm</button>
+                <button type="button" data-question="Tìm và lọc sản phẩm ở đâu?">Tìm sản phẩm</button>
+                <button type="button" data-question="Tôi muốn liên hệ Fishing Store">Liên hệ shop</button>
+            </div>
+            <div class="faq-chat-messages" id="faq-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+            <form class="faq-chat-form" id="faq-chat-form">
+                <label class="visually-hidden" for="faq-chat-question">Nhập câu hỏi</label>
+                <input id="faq-chat-question" name="question" type="text" maxlength="200" placeholder="Nhập câu hỏi..." autocomplete="off">
+                <button type="submit">Gửi</button>
+            </form>
+            <p class="faq-chat-privacy">Không nhập thông tin cá nhân hoặc thanh toán.</p>
+        </div>
+        <button class="faq-chat-launcher" id="faq-chat-toggle" type="button" aria-controls="faq-chat-panel" aria-expanded="false">
+            <span aria-hidden="true">💬</span> Hỏi đáp
+        </button>
+    `;
+    document.body.append(widget);
+}
+
 const faqChat = document.getElementById("faq-chatbot");
 
 if (faqChat) {
