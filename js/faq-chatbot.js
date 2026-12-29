@@ -141,6 +141,32 @@ if (faqChat) {
         });
     });
 
+    const siteFooter = document.querySelector(".site-footer");
+
+    if (siteFooter) {
+        function keepChatAboveFooter() {
+            const footerRect = siteFooter.getBoundingClientRect();
+            const footerIsVisible =
+                footerRect.top < window.innerHeight && footerRect.bottom > 0;
+
+            if (!footerIsVisible) {
+                faqChat.style.removeProperty("--faq-chat-bottom");
+                return;
+            }
+
+            const defaultBottom = window.matchMedia("(max-width: 600px)").matches ? 16 : 24;
+            const maxBottom = Math.max(16, window.innerHeight - toggle.offsetHeight - 16);
+            const footerClearance = window.innerHeight - footerRect.top + 16;
+            const bottom = Math.min(Math.max(defaultBottom, footerClearance), maxBottom);
+
+            faqChat.style.setProperty("--faq-chat-bottom", `${bottom}px`);
+        }
+
+        window.addEventListener("scroll", keepChatAboveFooter, { passive: true });
+        window.addEventListener("resize", keepChatAboveFooter);
+        keepChatAboveFooter();
+    }
+
     form.addEventListener("submit", function(event) {
         event.preventDefault();
         answerQuestion(questionInput.value);
