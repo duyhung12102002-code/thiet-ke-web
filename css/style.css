@@ -104,7 +104,7 @@ a {
     min-height: 520px;
     background:
         linear-gradient(90deg, rgba(8,20,14,0.95), rgba(8,20,14,0.45)),
-        url("https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1800&q=85");
+        url("../images/can-cau.jpg");
 
     background-size: cover;
     background-position: center;
@@ -336,7 +336,7 @@ a {
     color: white;
     background:
         linear-gradient(90deg, #142b20, rgba(20,43,32,0.65)),
-        url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=85");
+        url("../images/may-cau.jpg");
 
     background-position: center;
     background-size: cover;
@@ -734,6 +734,7 @@ footer {
 }
 
 .detail-button {
+    display: inline-block;
     padding: 14px 25px;
     background: #183c2d;
     color: white;
@@ -741,6 +742,13 @@ footer {
     cursor: pointer;
     font-weight: bold;
     border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.product-info .detail-button {
+    display: block;
+    margin-bottom: 10px;
 }
 
 .detail-button:hover {

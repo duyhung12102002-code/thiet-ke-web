@@ -63,9 +63,13 @@ if (productContainer) {
                     ${formatPrice(product.price)}
                 </div>
 
-               <button onclick="addToCart(${product.id})">
-				THÊM VÀO GIỎ
-			</button>
+                <a href="detail.html?id=${product.id}" class="detail-button">
+                    XEM CHI TIẾT
+                </a>
+
+                <button class="add-cart" onclick="addToCart(${product.id})">
+                    THÊM VÀO GIỎ
+                </button>
 
             </div>
 
@@ -89,7 +93,7 @@ function saveCart() {
     localStorage.setItem("fishingCart",JSON.stringify(cart));
 }
 
-function addToCart(id) {
+function addToCart(id, quantity = 1) {
 
     const product = products.find(
         item => item.id === id
@@ -100,17 +104,17 @@ function addToCart(id) {
     );
 
     if (existingProduct) {
-        existingProduct.quantity++;
+        existingProduct.quantity += quantity;
     } else {
         cart.push({
             ...product,
-            quantity: 1
+            quantity
         });
     }
     saveCart();
     updateCartCount();
 
-    alert("Đã thêm sản phẩm vào giỏ hàng !");
+    alert(`Đã thêm ${quantity} sản phẩm vào giỏ hàng!`);
 }
 
 function updateCartCount() {
@@ -144,6 +148,9 @@ if (productList) {
     const productTotal =
         document.getElementById("product-total");
 
+    const shopTitle =
+        document.getElementById("shop-title");
+
     // Lấy danh mục từ URL
     const params = new URLSearchParams(
         window.location.search
@@ -158,6 +165,10 @@ if (productList) {
 
     if (categoryRadio) {
         categoryRadio.checked = true;
+        if (shopTitle && productCategoryNames[categoryFromURL]) {
+            shopTitle.textContent =
+                productCategoryNames[categoryFromURL].toLocaleUpperCase("vi-VN");
+        }
     }
 
     // HIỂN THỊ SẢN PHẨM
@@ -377,11 +388,7 @@ if (detailContainer) {
                     return;
                 }
 
-                for (let i = 0; i < quantity; i++) {
-                    addToCart(product.id);
-                }
-
-                alert("Đã thêm sản phẩm vào giỏ hàng!");
+                addToCart(product.id, quantity);
             });
 
     } else {
