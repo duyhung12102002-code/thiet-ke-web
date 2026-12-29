@@ -1235,8 +1235,11 @@ body {
 }
 
 .highlight-icon {
-    font-size: 55px;
-    margin-bottom: 15px;
+    display: block;
+    width: 150px;
+    height: 50px;
+    object-fit: contain;
+    margin: 0 auto 15px;
 }
 
 .info-highlight h3 {
